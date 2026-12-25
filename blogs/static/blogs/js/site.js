@@ -15,9 +15,9 @@
 
   function autoGrow(field) {
     field.style.height = "auto";
-    var minHeight = window.matchMedia("(max-width: 600px)").matches ? 280 : 340;
+    var minHeight = window.matchMedia("(max-width: 600px)").matches ? 260 : 360;
     var next = Math.max(field.scrollHeight + 2, minHeight);
-    field.style.height = Math.min(next, 1100) + "px";
+    field.style.height = Math.min(next, 1200) + "px";
   }
 
   textareas.forEach(function (field) {
@@ -37,7 +37,7 @@
     textareas.forEach(autoGrow);
   });
 
-  // Live character / word counters for the editor fields.
+  // Live counters: title length, and Chinese character count for the body.
   document.querySelectorAll("[data-counter-for]").forEach(function (counter) {
     var field = document.getElementById(counter.getAttribute("data-counter-for"));
     if (!field) return;
@@ -48,8 +48,8 @@
     function update() {
       var value = field.value;
       if (isTextarea) {
-        var words = value.trim() ? value.trim().split(/\s+/).length : 0;
-        counter.textContent = words + (words === 1 ? " word" : " words") + " · " + value.length + " characters";
+        var chars = value.replace(/\s/g, "").length;
+        counter.textContent = "已写 " + chars + " 字";
       } else {
         var count = value.length;
         counter.textContent = max ? count + " / " + max : String(count);

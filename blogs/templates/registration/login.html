@@ -1,7 +1,7 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}Sign in · Mina Lin{% endblock %}
-{% block meta_description %}Sign in to write, edit or delete your own notes in Mina Lin's notebook.{% endblock %}
+{% block title %}登录 · 陈钰淇{% endblock %}
+{% block meta_description %}作者登录：登录后可以发布新文章，并编辑自己的文章。{% endblock %}
 {% block body_class %}page-auth{% endblock %}
 
 {% block content %}
@@ -9,37 +9,31 @@
   <div class="container">
     <div class="auth-card">
       <div class="auth-aside">
-        <span class="auth-mark" aria-hidden="true">m</span>
-        <p class="eyebrow eyebrow--light"><span class="eyebrow-line" aria-hidden="true"></span>Welcome back</p>
-        <h2 class="auth-aside-title">Pick up where you left off.</h2>
-        <p class="auth-aside-text">Reading never needs an account. Signing in is only for writing new notes and looking after the ones you already published.</p>
+        <span class="auth-mark" aria-hidden="true">钰</span>
+        <p class="auth-kicker">WELCOME BACK / 欢迎回来</p>
+        <h2 class="auth-aside-title">继续写，<br>把没说完的话写完。</h2>
+        <p class="auth-aside-text">阅读从来不需要账号。登录只为一件事：发布新文章，以及修改你亲手写下的那些字。</p>
         <ul class="auth-points">
-          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>New posts are owned by you</li>
-          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>Edit only what you wrote</li>
-          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>Readers stay signed out</li>
+          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>新文章的署名自动是你</li>
+          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>只能编辑自己写的文章</li>
+          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>读者永远不用登录</li>
         </ul>
-        <svg class="auth-leaf" viewBox="0 0 220 180" aria-hidden="true">
-          <path d="M18 166C62 118 112 84 196 70" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M72 124C44 116 34 96 38 70C64 80 78 100 72 124Z" fill="currentColor" opacity=".55"/>
-          <path d="M108 100C98 72 108 48 132 32C140 60 132 84 108 100Z" fill="currentColor" opacity=".42"/>
-          <path d="M142 88C148 62 168 44 194 40C188 66 170 82 142 88Z" fill="currentColor" opacity=".6"/>
-          <path d="M88 112C98 126 116 132 136 128C124 112 108 106 88 112Z" fill="currentColor" opacity=".35"/>
-        </svg>
+        <span class="auth-bigword" aria-hidden="true">LOGIN</span>
       </div>
 
       <div class="auth-main">
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Author sign in</p>
-        <h1 class="auth-title">Sign in to your notebook</h1>
+        <p class="section-kicker">AUTHOR SIGN IN / 作者入口</p>
+        <h1 class="auth-title">登录你的写作间</h1>
 
         {% if next %}
           <div class="auth-notice" role="status">
             <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
             <p>
-              Please sign in to continue.
+              请先登录再继续。
               {% if 'new' in next %}
-                The editor is only available to signed-in authors.
+                发布文章需要作者身份，登录后会自动回到写文章的页面。
               {% else %}
-                This action is reserved for the post's author.
+                编辑或删除文章需要作者身份，登录后会自动回到刚才的页面。
               {% endif %}
             </p>
           </div>
@@ -56,28 +50,28 @@
           <input type="hidden" name="next" value="{{ next }}">
 
           <div class="field{% if form.username.errors %} has-error{% endif %}">
-            <label class="field-label" for="{{ form.username.id_for_label }}">Username</label>
+            <label class="field-label" for="{{ form.username.id_for_label }}"><span class="field-no">01</span>用户名</label>
             {{ form.username }}
             {% for error in form.username.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
           </div>
 
           <div class="field{% if form.password.errors %} has-error{% endif %}">
-            <label class="field-label" for="{{ form.password.id_for_label }}">Password</label>
+            <label class="field-label" for="{{ form.password.id_for_label }}"><span class="field-no">02</span>密码</label>
             {{ form.password }}
             {% for error in form.password.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
           </div>
 
-          <button class="btn btn--ink btn--full" type="submit">
-            Sign in
+          <button class="btn btn--blue btn--full" type="submit">
+            登录
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </button>
         </form>
 
-        <p class="auth-hint">Accounts are created by the site owner in Django admin; visitors cannot register. Demo usernames and passwords are listed in the project README.</p>
+        <p class="auth-hint">站点不开放注册，账号由作者在后台创建；演示用户名与密码见项目 README。</p>
 
         <a class="link-arrow" href="{% url 'blogs:home' %}">
           <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-          Back to the public notebook
+          先随便看看，不登录
         </a>
       </div>
     </div>

@@ -1,16 +1,16 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}{{ post.title }} · Mina Lin{% endblock %}
+{% block title %}{{ post.title }} · 陈钰淇{% endblock %}
 {% block meta_description %}{{ post.excerpt }}{% endblock %}
 {% block body_class %}page-post{% endblock %}
 
 {% block content %}
 <article class="post-page">
   <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb" aria-label="面包屑导航">
       <a href="{% url 'blogs:home' %}#posts">
         <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-        All notes
+        全部文章
       </a>
     </nav>
 
@@ -18,16 +18,15 @@
       <div class="post-main">
         <header class="post-header">
           <div class="post-meta">
-            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d M Y" }}</time>
-            <span class="meta-sep" aria-hidden="true"></span>
+            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y年n月j日" }}</time>
             <span class="tag-pill tag-pill--{{ post.cover_variant }}">{{ post.tag }}</span>
-            <span class="meta-read">{{ post.reading_minutes }} min read</span>
+            <span class="meta-read"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-clock"></use></svg>{{ post.reading_minutes }} 分钟读完</span>
           </div>
           <h1 class="post-title">{{ post.title }}</h1>
           <p class="post-byline">
-            Written by <strong>{{ post.owner_name }}</strong>
+            作者 <strong>{{ post.owner_name }}</strong>
             <span class="byline-dot" aria-hidden="true"></span>
-            Published {{ post.date_added|date:"F j, Y" }}
+            发布于 {{ post.date_added|date:"Y年n月j日" }}
           </p>
         </header>
 
@@ -43,45 +42,45 @@
 
         <footer class="post-end">
           <div class="post-sign">
-            <span class="avatar" aria-hidden="true">{{ post.initials }}</span>
+            <span class="avatar avatar--lg" aria-hidden="true">{{ post.initials }}</span>
             <div class="post-sign-copy">
               <strong>{{ post.owner_name }}</strong>
-              <span>Wrote this on {{ post.date_added|date:"F j, Y" }}</span>
+              <span>写于 {{ post.date_added|date:"Y.m.d" }} · 公开可见</span>
             </div>
           </div>
           {% if can_edit %}
           <div class="post-owner-actions">
-            <a class="btn btn--ink btn--sm" href="{% url 'blogs:post_edit' post.pk %}">
+            <a class="btn btn--blue btn--sm" href="{% url 'blogs:post_edit' post.pk %}">
               <svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg>
-              Edit this post
+              编辑文章
             </a>
-            <a class="btn btn--ghost btn--sm btn--danger" href="{% url 'blogs:post_delete' post.pk %}">
+            <a class="btn btn--danger btn--sm" href="{% url 'blogs:post_delete' post.pk %}">
               <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
-              Delete
+              删除
             </a>
           </div>
           {% endif %}
         </footer>
       </div>
 
-      <aside class="post-aside" aria-label="About this post">
+      <aside class="post-aside" aria-label="作者与更多文章">
         <div class="aside-card aside-author">
           <span class="avatar avatar--lg" aria-hidden="true">{{ post.initials }}</span>
           <h2 class="aside-name">{{ post.owner_name }}</h2>
-          <p class="aside-bio">Student, note-taker and occasional Python wrangler in Shenzhen.</p>
-          <a class="link-arrow" href="{% url 'blogs:home' %}#about">About the author
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          <p class="aside-bio">深圳大学人工智能学院学生，写代码，也记录校园和生活里的小发现。</p>
+          <a class="link-arrow" href="{% url 'blogs:home' %}#about">认识一下作者
+            <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </a>
         </div>
 
         {% if more_posts %}
         <div class="aside-card">
-          <h2 class="aside-title">More notes</h2>
+          <h2 class="aside-title">MORE / 更多文章</h2>
           <ul class="more-list">
             {% for item in more_posts %}
             <li>
               <a href="{{ item.get_absolute_url }}">
-                <span class="more-date">{{ item.date_added|date:"d M Y" }}</span>
+                <span class="more-date">{{ item.date_added|date:"Y.m.d" }} · {{ item.tag }}</span>
                 <span class="more-title">{{ item.title }}</span>
               </a>
             </li>
@@ -93,7 +92,7 @@
         {% if not user.is_authenticated %}
         <div class="aside-card aside-quiet">
           <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
-          <p>This post is public. Only its author can edit it — <a href="{% url 'login' %}?next={% url 'blogs:post_edit' post.pk %}">sign in</a> if that's you.</p>
+          <p>这篇文章对所有人公开。只有作者本人可以编辑——如果你是作者，请先<a href="{% url 'login' %}?next={% url 'blogs:post_edit' post.pk %}">登录</a>。</p>
         </div>
         {% endif %}
       </aside>

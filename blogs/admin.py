@@ -14,7 +14,7 @@ class BlogPostAdmin(admin.ModelAdmin):
     readonly_fields = ("date_added",)
     fields = ("title", "owner", "text", "date_added")
 
-    @admin.display(description="Owner", ordering="owner__username")
+    @admin.display(description="作者", ordering="owner__username")
     def owner_display(self, obj):
         return obj.owner_name
 
@@ -30,6 +30,6 @@ class BlogPostAdmin(admin.ModelAdmin):
         super().save_model(request, obj, form, change)
 
 
-admin.site.site_header = "Mina's Notebook · Administration"
-admin.site.site_title = "Notebook Admin"
-admin.site.index_title = "Posts, authors and site settings"
+admin.site.site_header = "陈钰淇的博客 · 后台管理"
+admin.site.site_title = "陈钰淇的博客后台"
+admin.site.index_title = "文章、作者与站点设置"

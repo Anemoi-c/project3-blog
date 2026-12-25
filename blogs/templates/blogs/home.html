@@ -1,7 +1,7 @@
 {% extends "blogs/base.html" %}
 {% load static %}
 
-{% block title %}Mina Lin · A student's notebook{% endblock %}
+{% block title %}陈钰淇 · 一个 AI 学生的数字手记{% endblock %}
 {% block body_class %}page-home{% endblock %}
 
 {% block content %}
@@ -9,135 +9,144 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>A student's notebook · Shenzhen</p>
-      <h1 class="hero-title" id="hero-title">Hi, I'm <em>Mina&nbsp;Lin.</em></h1>
-      <p class="hero-lead">I write about what I'm learning — <strong>Python</strong>, small <strong>Django</strong> apps, and the quiet details of <strong>campus life</strong>. Everything here is free to read, no account needed.</p>
+      <p class="eyebrow"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-spark"></use></svg>HELLO, WORLD · 个人博客</p>
+      <h1 class="hero-title" id="hero-title">你好，<br>我是<span class="hl">陈钰淇</span>。</h1>
+      <p class="hero-lead">一名在深圳大学读<strong>人工智能</strong>的学生。这里记录我用 <strong>Python</strong> 和 <strong>Django</strong> 折腾出来的小东西，也收藏课堂之外的光线、散步和读书笔记。</p>
       <div class="hero-actions">
-        <a class="btn btn--ink" href="#posts">
-          Read the latest
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        <a class="btn btn--blue" href="#posts">
+          读最新文章
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
         </a>
-        <a class="btn btn--ghost" href="#about">Meet the author</a>
+        <a class="btn btn--ghost" href="#about">先认识我</a>
       </div>
-      <ul class="hero-facts" aria-label="Notebook facts">
-        <li><strong>{{ post_count }}</strong> {% if post_count == 1 %}post{% else %}posts{% endif %}</li>
-        <li aria-hidden="true"><span class="fact-dot"></span></li>
-        <li>Updated {% now "M Y" %}</li>
-        <li aria-hidden="true"><span class="fact-dot"></span></li>
-        <li>Open to everyone</li>
+      <ul class="hero-stats" aria-label="博客数据">
+        <li><strong>{{ post_count|stringformat:"02d" }}</strong>篇文章</li>
+        <li><strong>{% now "Y.m" %}</strong>最近更新</li>
+        <li><strong>0</strong>阅读门槛</li>
       </ul>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="hero-arch">
-        {% include "blogs/_hero_art.html" %}
+    <div class="hero-stage" aria-hidden="true">
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-dots"><i></i><i></i><i></i></span>
+          <span class="code-file">whoami.json</span>
+          <span class="code-tag">UTF-8</span>
+        </div>
+        <pre class="code-body"><span class="c-p">{</span>
+  <span class="c-k">"name"</span>: <span class="c-s">"陈钰淇"</span>,
+  <span class="c-k">"school"</span>: <span class="c-s">"深圳大学"</span>,
+  <span class="c-k">"major"</span>: <span class="c-s">"人工智能"</span>,
+  <span class="c-k">"stack"</span>: [<span class="c-s">"Python"</span>, <span class="c-s">"Django"</span>],
+  <span class="c-k">"status"</span>: <span class="c-s">"持续记录中"</span>
+<span class="c-p">}</span></pre>
       </div>
-      <div class="hero-stamp">
-        <span class="hero-stamp-top">FIELD NOTES</span>
-        <strong>2026</strong>
-        <span class="hero-stamp-bottom">SHENZHEN</span>
+      <div class="hero-tile">
+        <span class="hero-tile-k">CYQ</span>
+        <span class="hero-tile-s">CHEN YUQI · 2026</span>
       </div>
-      <div class="hero-note">
-        <span class="hero-note-pin"></span>
-        <p>“Write it down before it starts to feel ordinary.”</p>
-        <span class="hero-note-by">— my desk, most evenings</span>
+      <div class="hero-badge">
+        <span>OPEN</span>
+        <strong>TO READ</strong>
+        <span>无需登录 ↗</span>
       </div>
-      <p class="hero-caption">A desk in Shenzhen · drawn for this notebook</p>
+      <div class="hero-coords">22.53°N, 113.93°E<br>SHENZHEN / CHINA</div>
     </div>
   </div>
 </section>
+
+<!-- ============================== TICKER ============================== -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>PYTHON ✦ DJANGO ✦ 数据可视化 ✦ 校园摄影 ✦ 读书笔记 ✦ 持续记录 ✦&nbsp;</span>
+      <span>PYTHON ✦ DJANGO ✦ 数据可视化 ✦ 校园摄影 ✦ 读书笔记 ✦ 持续记录 ✦&nbsp;</span>
+    </div>
+  </div>
+</div>
 
 <!-- ============================== POSTS ============================== -->
 <section class="posts-section" id="posts" aria-labelledby="posts-title">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The notebook</p>
-        <h2 class="section-title" id="posts-title">Latest notes</h2>
+        <p class="section-kicker">LATEST POSTS / 新鲜出炉</p>
+        <h2 class="section-title" id="posts-title"><span class="idx">(01)</span>最新文章</h2>
       </div>
-      <p class="section-meta">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        {{ post_count }} {% if post_count == 1 %}post{% else %}posts{% endif %} · newest first · all public
-      </p>
+      <p class="section-meta"><span class="pulse-dot" aria-hidden="true"></span>{{ post_count }} 篇 · 按时间倒序 · 全部公开</p>
     </div>
 
     {% if posts %}
-      <!-- Featured: the newest post -->
       {% with post=featured %}
       <article class="featured-card">
-        <a class="featured-cover" href="{{ post.get_absolute_url }}" aria-label="Read {{ post.title }}">
+        <a class="featured-cover" href="{{ post.get_absolute_url }}" aria-label="阅读《{{ post.title }}》">
           {% include "blogs/_cover.html" with variant=post.cover_variant %}
         </a>
         <div class="featured-body">
           <div class="post-meta">
-            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d M Y" }}</time>
-            <span class="meta-sep" aria-hidden="true"></span>
+            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y.m.d" }}</time>
             <span class="tag-pill tag-pill--{{ post.cover_variant }}">{{ post.tag }}</span>
-            <span class="latest-flag">Latest</span>
+            <span class="latest-flag">NEW</span>
           </div>
-          <h3 class="featured-title">
-            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
-          </h3>
+          <h3 class="featured-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
           <p class="featured-excerpt">{{ post.excerpt }}</p>
           <div class="post-foot">
-            <a class="read-link" href="{{ post.get_absolute_url }}">
-              Read the full post
+            <a class="read-link" href="{{ post.get_absolute_url }}">阅读全文
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </a>
-            <span class="read-time">
-              <svg class="icon icon--xs" aria-hidden="true"><use href="#i-clock"></use></svg>
-              {{ post.reading_minutes }} min read
-            </span>
+            <span class="read-time"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-clock"></use></svg>{{ post.reading_minutes }} 分钟读完</span>
           </div>
         </div>
       </article>
       {% endwith %}
 
-      <!-- Remaining posts, newest first -->
       {% if rest %}
       <div class="posts-grid">
         {% for post in rest %}
         <article class="post-card">
-          <a class="post-card-cover" href="{{ post.get_absolute_url }}" aria-label="Read {{ post.title }}">
+          <a class="post-card-cover" href="{{ post.get_absolute_url }}" aria-label="阅读《{{ post.title }}》">
             {% include "blogs/_cover.html" with variant=post.cover_variant %}
           </a>
           <div class="post-card-body">
             <div class="post-meta">
-              <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d M Y" }}</time>
+              <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y.m.d" }}</time>
               <span class="tag-pill tag-pill--{{ post.cover_variant }}">{{ post.tag }}</span>
             </div>
-            <h3 class="post-card-title">
-              <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
-            </h3>
+            <h3 class="post-card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
             <p class="post-card-excerpt">{{ post.excerpt }}</p>
             <div class="post-foot">
-              <a class="read-link" href="{{ post.get_absolute_url }}">
-                Read the full post
+              <a class="read-link" href="{{ post.get_absolute_url }}">阅读全文
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
               </a>
-              <span class="read-time">{{ post.reading_minutes }} min read</span>
+              <span class="read-time">{{ post.reading_minutes }} 分钟读完</span>
             </div>
           </div>
         </article>
         {% endfor %}
 
         {% if not rest|length|divisibleby:"2" %}
-        <!-- Fills the odd slot with a note about this notebook -->
-        <a class="note-card" href="#about">
-          <span class="note-card-label">A note on this notebook</span>
-          <span class="note-card-mark" aria-hidden="true">m</span>
-          <h3 class="note-card-title">No login wall. No algorithm.</h3>
-          <p class="note-card-text">Just posts in the order I wrote them, open to anyone who drops by. Start anywhere — the newest is on top.</p>
-          <span class="read-link">More about Mina <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-        </a>
+        <aside class="now-card">
+          <div>
+            <span class="now-label">NOW / 近况</span>
+            <h3>最近在忙什么？</h3>
+            <ul class="now-list">
+              <li><span>01</span>用 Django 搭一个自己的小站</li>
+              <li><span>02</span>练习把图表和模型讲清楚</li>
+              <li><span>03</span>傍晚在校园里慢走拍照</li>
+            </ul>
+          </div>
+          <a class="read-link" href="#about">更多关于我
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </aside>
         {% endif %}
       </div>
       {% endif %}
     {% else %}
       <div class="empty-state">
-        <span class="empty-mark" aria-hidden="true">m</span>
-        <h3>The first page is still blank.</h3>
-        <p>Posts added in the admin or through “Write a post” will appear here, newest first.</p>
+        <span class="empty-mark" aria-hidden="true">空</span>
+        <h3>第一篇文章还在路上。</h3>
+        <p>在后台或通过“写文章”发布的内容，会按时间出现在这里。</p>
       </div>
     {% endif %}
   </div>
@@ -146,43 +155,51 @@
 <!-- ============================== ABOUT ============================== -->
 <section class="about-section" id="about" aria-labelledby="about-title">
   <div class="container about-grid">
-    <div class="about-plate-wrap">
-      <div class="about-plate">
-        <div class="about-plate-inner">
-          <span class="about-plate-kicker">EX LIBRIS</span>
-          <span class="about-plate-mark" aria-hidden="true">m</span>
-          <span class="about-plate-name">Mina Lin</span>
-          <span class="about-plate-rule" aria-hidden="true"></span>
-          <span class="about-plate-sub">a student's notebook</span>
-          <svg class="about-plate-leaf" viewBox="0 0 60 30" aria-hidden="true">
-            <path d="M4 26C14 10 30 4 56 4c-2 14-12 22-28 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M4 26C14 18 24 12 38 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-      </div>
-      <span class="about-sticker" aria-hidden="true">hello!</span>
-    </div>
-
-    <div class="about-copy">
-      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About the author</p>
-      <h2 class="section-title" id="about-title">A pen, a laptop, and a little curiosity.</h2>
-      <p>I'm <strong>Mina Lin</strong>, a student in Shenzhen. I keep this notebook to practise explaining things clearly — the scatter plot that finally made sense, the Django form that kept forgetting its owner, and the walk home that deserved a paragraph.</p>
-      <p>Most posts begin as a scribble in the margins and end here as a short, honest note. Nothing is hidden behind a sign-in, and nothing is sorted by an algorithm. If one of these notes saves you a minute, it has done its job.</p>
-      <ul class="topic-chips" aria-label="Things I write about">
+    <div class="about-lead">
+      <p class="about-kicker"><span aria-hidden="true">✦</span> ABOUT ME / 关于我</p>
+      <h2 class="about-title" id="about-title">写代码，也<br>把<span class="hl">生活</span>写下来。</h2>
+      <p>我是<strong>陈钰淇</strong>，深圳大学人工智能学院的一名学生。这个博客用来存放我在课程、代码和日常里的小发现：一个终于讲清楚的模型，一段写得顺手的 Django 视图，或者傍晚从图书馆走回宿舍时看到的光。</p>
+      <p>这里没有登录墙，也不按热度排序——文章按时间排在前面，任何人点开都能读完。如果其中一篇刚好帮你省下几分钟，那它就没有白写。</p>
+      <ul class="about-chips" aria-label="我写的话题">
         <li>Python</li>
         <li>Django</li>
-        <li>Data stories</li>
-        <li>Campus life</li>
+        <li>数据可视化</li>
+        <li>校园摄影</li>
+        <li>阅读</li>
       </ul>
-      <div class="about-actions">
-        <a class="btn btn--ink btn--sm" href="#posts">Back to the notes</a>
+      <div class="about-cta">
+        <a class="btn btn--lime btn--sm" href="#posts">回到文章</a>
         {% if user.is_authenticated %}
-          <span class="about-signedin">Signed in as <strong>{% firstof user.get_full_name user.username %}</strong> — ready to write.</span>
+          <span class="about-signedin">当前登录：{% firstof user.get_full_name user.username %}，下一篇想写什么？</span>
         {% else %}
-          <a class="link-arrow" href="{% url 'login' %}">Are you Mina? Sign in to write
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          <a class="about-link" href="{% url 'login' %}">作者入口 / 登录
+            <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </a>
         {% endif %}
+      </div>
+    </div>
+
+    <div class="about-facts">
+      <div class="fact-card fact-card--lime">
+        <span class="fact-no">01</span>
+        <div>
+          <h3>深圳大学 · 人工智能学院</h3>
+          <p>人工智能专业，正在和 Python、Django 以及各种模型打交道。</p>
+        </div>
+      </div>
+      <div class="fact-card fact-card--blue">
+        <span class="fact-no">02</span>
+        <div>
+          <h3>这个博客写什么</h3>
+          <p>学习笔记、代码复盘、校园里的光线，以及偶尔读到的好句子。</p>
+        </div>
+      </div>
+      <div class="fact-card fact-card--orange">
+        <span class="fact-no">03</span>
+        <div>
+          <h3>写作原则</h3>
+          <p>先写清楚，再写漂亮；不设登录墙，也不按热度排序。</p>
+        </div>
       </div>
     </div>
   </div>

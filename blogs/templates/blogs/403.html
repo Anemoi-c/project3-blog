@@ -1,7 +1,7 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}Change refused · Mina Lin{% endblock %}
-{% block meta_description %}This action is reserved for the author of the post.{% endblock %}
+{% block title %}修改被拒绝 · 陈钰淇{% endblock %}
+{% block meta_description %}这篇文章只允许作者本人修改。{% endblock %}
 {% block body_class %}page-error{% endblock %}
 
 {% block content %}
@@ -11,38 +11,38 @@
       <div class="error-top">
         <span class="error-code" aria-hidden="true">403</span>
         <span class="error-badge">
-          <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
-          Change refused
+          <svg class="icon icon--xs" aria-hidden="true"><use href="#i-lock"></use></svg>
+          {% if post %}修改被拒绝{% else %}访问被拒绝{% endif %}
         </span>
       </div>
 
       {% if post %}
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Permission check · owner only</p>
-        <h1 class="error-title">This post belongs to {{ post_owner }}.</h1>
+        <p class="section-kicker">OWNER ONLY / 权限校验</p>
+        <h1 class="error-title">这篇文章属于 {{ post_owner }}。</h1>
         <p class="error-lead">
-          You're signed in as <strong>{% firstof user.get_full_name user.username %}</strong> (<span class="mono">@{{ user.username }}</span>).
-          Only the author, <strong>{{ post_owner }}</strong>, can {{ action }} <em>“{{ post.title }}”</em>.
-          <strong>No changes were made.</strong>
+          你当前登录的是 <strong>{% firstof user.get_full_name user.username %}</strong>（<span class="mono">@{{ user.username }}</span>）。
+          只有作者 <strong>{{ post_owner }}</strong> 才能{{ action_zh }} <em>《{{ post.title }}》</em>。
+          <strong>本次没有任何内容被修改。</strong>
         </p>
 
-        <div class="perm-compare" aria-label="Signed-in account compared with post owner">
+        <div class="perm-compare" aria-label="当前账号与文章作者的对比">
           <div class="perm-box perm-box--you">
-            <span class="perm-label">Signed in as</span>
+            <span class="perm-label">当前登录 / SIGNED IN AS</span>
             <strong class="perm-name">{% firstof user.get_full_name user.username %}</strong>
             <span class="perm-handle">@{{ user.username }}</span>
             <span class="perm-badge perm-badge--no">
               <svg class="icon icon--xs" aria-hidden="true"><use href="#i-close"></use></svg>
-              Not the owner
+              不是作者
             </span>
           </div>
           <div class="perm-vs" aria-hidden="true">≠</div>
           <div class="perm-box perm-box--owner">
-            <span class="perm-label">Post owner</span>
+            <span class="perm-label">文章作者 / POST OWNER</span>
             <strong class="perm-name">{{ post_owner }}</strong>
             <span class="perm-handle">@{{ post.owner.username }}</span>
             <span class="perm-badge perm-badge--yes">
               <svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"></use></svg>
-              Can {{ action }}
+              可以{{ action_zh }}
             </span>
           </div>
         </div>
@@ -50,26 +50,26 @@
         {% if attempted_title %}
           <p class="attempt-note">
             <svg class="icon icon--xs" aria-hidden="true"><use href="#i-shield"></use></svg>
-            Submitted title “{{ attempted_title }}” was rejected before the form was processed.
+            <span>提交的标题“{{ attempted_title }}”已在表单处理前被拒绝，数据库里的文章保持原样。</span>
           </p>
         {% endif %}
 
         <div class="error-actions">
-          <a class="btn btn--ink" href="{{ post.get_absolute_url }}">
+          <a class="btn btn--blue" href="{{ post.get_absolute_url }}">
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-            Back to the unchanged post
+            返回原文（未被修改）
           </a>
-          <a class="btn btn--ghost" href="{% url 'blogs:home' %}">Go to homepage</a>
+          <a class="btn btn--ghost" href="{% url 'blogs:home' %}">回首页</a>
         </div>
-        <p class="error-foot">If this is your post, sign out and sign back in with the account that wrote it.</p>
+        <p class="error-foot">如果这是你的文章，请退出后用作者账号重新登录。</p>
       {% else %}
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Permission check</p>
-        <h1 class="error-title">This action isn't allowed.</h1>
-        <p class="error-lead">Your account doesn't have permission to do that. <strong>Nothing was changed.</strong></p>
+        <p class="section-kicker">ACCESS DENIED / 权限校验</p>
+        <h1 class="error-title">这个操作不被允许。</h1>
+        <p class="error-lead">当前账号没有执行该操作的权限。<strong>本次没有任何内容被修改。</strong></p>
         <div class="error-actions">
-          <a class="btn btn--ink" href="{% url 'blogs:home' %}">
+          <a class="btn btn--blue" href="{% url 'blogs:home' %}">
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-            Back to the homepage
+            回到首页
           </a>
         </div>
       {% endif %}

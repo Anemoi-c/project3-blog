@@ -11,10 +11,12 @@ class StyledAuthenticationForm(AuthenticationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["username"].label = "用户名"
+        self.fields["password"].label = "密码"
         self.fields["username"].widget.attrs.update(
             {
                 "class": "field-input",
-                "placeholder": "Your username",
+                "placeholder": "输入用户名",
                 "autocomplete": "username",
                 "autocapitalize": "none",
                 "spellcheck": "false",
@@ -24,7 +26,7 @@ class StyledAuthenticationForm(AuthenticationForm):
         self.fields["password"].widget.attrs.update(
             {
                 "class": "field-input",
-                "placeholder": "Your password",
+                "placeholder": "输入密码",
                 "autocomplete": "current-password",
             }
         )
@@ -41,18 +43,18 @@ class BlogPostForm(forms.ModelForm):
         model = BlogPost
         fields = ["title", "text"]
         labels = {
-            "title": "Title",
-            "text": "Post text",
+            "title": "标题",
+            "text": "正文",
         }
         help_texts = {
-            "title": "Keep it specific and honest — it is the first thing readers see.",
-            "text": "Plain text. Leave a blank line between paragraphs; single line breaks are kept too.",
+            "title": "具体一点、真诚一点——读者第一眼看到的就是它。",
+            "text": "纯文本。段落之间空一行；单个换行也会保留。",
         }
         widgets = {
             "title": forms.TextInput(
                 attrs={
                     "class": "field-input",
-                    "placeholder": "e.g. Why my iris chart needed labels",
+                    "placeholder": "例如：第一次在校园里慢走拍照",
                     "autocomplete": "off",
                     "maxlength": 200,
                     "data-count-target": "title-counter",
@@ -62,25 +64,25 @@ class BlogPostForm(forms.ModelForm):
                 attrs={
                     "class": "field-input field-textarea",
                     "rows": 14,
-                    "placeholder": "Start with the story…\n\nLeave a blank line between paragraphs.",
+                    "placeholder": "从一个具体的瞬间开始写……\n\n段落之间空一行。",
                     "spellcheck": "true",
                     "data-count-target": "text-counter",
                 }
             ),
         }
         error_messages = {
-            "title": {"required": "Please give this post a title."},
-            "text": {"required": "Please write the post before saving."},
+            "title": {"required": "请给这篇文章起个标题。"},
+            "text": {"required": "保存前请先写正文。"},
         }
 
     def clean_title(self):
         title = " ".join(self.cleaned_data["title"].split())
-        if len(title) < 3:
-            raise forms.ValidationError("The title needs at least 3 characters.")
+        if len(title) < 2:
+            raise forms.ValidationError("标题至少需要 2 个字符。")
         return title
 
     def clean_text(self):
         text = self.cleaned_data["text"].replace("\r\n", "\n").replace("\r", "\n").strip()
         if len(text) < 20:
-            raise forms.ValidationError("Write at least 20 characters so readers have something to read.")
+            raise forms.ValidationError("正文至少写 20 个字符，让读者有内容可读。")
         return text

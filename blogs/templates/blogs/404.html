@@ -1,6 +1,6 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}Page not found · Mina Lin{% endblock %}
+{% block title %}页面没找到 · 陈钰淇{% endblock %}
 {% block body_class %}page-error{% endblock %}
 
 {% block content %}
@@ -8,13 +8,13 @@
   <div class="container">
     <div class="error-card error-card--center">
       <span class="error-code" aria-hidden="true">404</span>
-      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Blank page</p>
-      <h1 class="error-title">This note isn't in the notebook.</h1>
-      <p class="error-lead">The link may be mistyped, or the post may have been removed by its author.</p>
+      <p class="section-kicker">NOT FOUND / 走丢了</p>
+      <h1 class="error-title">这篇笔记不在博客里。</h1>
+      <p class="error-lead">链接可能写错了，或者这篇文章已经被作者删除。</p>
       <div class="error-actions error-actions--center">
-        <a class="btn btn--ink" href="{% url 'blogs:home' %}">
+        <a class="btn btn--blue" href="{% url 'blogs:home' %}">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-          Back to the homepage
+          回到首页
         </a>
       </div>
     </div>

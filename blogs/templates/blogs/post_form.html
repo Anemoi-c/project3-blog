@@ -1,21 +1,21 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}{% if mode == 'create' %}New post{% else %}Edit “{{ post.title }}”{% endif %} · Mina Lin{% endblock %}
+{% block title %}{% if mode == 'create' %}写文章{% else %}编辑《{{ post.title }}》{% endif %} · 陈钰淇{% endblock %}
 {% block body_class %}page-editor{% endblock %}
 
 {% block content %}
 <section class="editor-page">
   <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb" aria-label="面包屑导航">
       {% if post %}
         <a href="{{ post.get_absolute_url }}">
           <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-          Back to the post
+          返回这篇文章
         </a>
       {% else %}
         <a href="{% url 'blogs:home' %}#posts">
           <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-          All notes
+          全部文章
         </a>
       {% endif %}
     </nav>
@@ -23,12 +23,12 @@
     <div class="editor-layout">
       <div class="editor-main">
         <header class="editor-head">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>{% if mode == 'create' %}Write a new note{% else %}Edit your note{% endif %}</p>
-          <h1 class="editor-title">{% if mode == 'create' %}What's on your mind?{% else %}Polish your words.{% endif %}</h1>
+          <p class="section-kicker">{% if mode == 'create' %}NEW POST / 写文章{% else %}EDIT POST / 编辑文章{% endif %}</p>
+          <h1 class="editor-title">{% if mode == 'create' %}写点什么好呢？{% else %}把文字再打磨一下。{% endif %}</h1>
           {% if mode == 'create' %}
-            <p class="editor-sub">Two fields, nothing else. When you save, this post belongs to <strong>{% firstof user.get_full_name user.username %}</strong> and appears at the top of the homepage for everyone to read.</p>
+            <p class="editor-sub">这里只需要两样东西：一个标题，一段正文。保存后，文章会立刻出现在首页，作者自动记为 <strong>{% firstof user.get_full_name user.username %}</strong>，所有访客都能阅读。</p>
           {% else %}
-            <p class="editor-sub">You are editing <strong>“{{ post.title }}”</strong> as its author, {% firstof user.get_full_name user.username %}. Saving updates this same post; its date and link stay unchanged.</p>
+            <p class="editor-sub">你正在以作者 <strong>{% firstof user.get_full_name user.username %}</strong> 的身份编辑《{{ post.title }}》。保存后会更新同一篇文章，发布时间和链接都保持不变。</p>
           {% endif %}
         </header>
 
@@ -44,7 +44,7 @@
 
           <div class="field{% if form.title.errors %} has-error{% endif %}">
             <div class="field-head">
-              <label class="field-label" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+              <label class="field-label" for="{{ form.title.id_for_label }}"><span class="field-no">01</span>{{ form.title.label }}</label>
               <span class="field-count" data-counter-for="{{ form.title.id_for_label }}" data-max="200" aria-hidden="true"></span>
             </div>
             {{ form.title }}
@@ -60,7 +60,7 @@
 
           <div class="field{% if form.text.errors %} has-error{% endif %}">
             <div class="field-head">
-              <label class="field-label" for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+              <label class="field-label" for="{{ form.text.id_for_label }}"><span class="field-no">02</span>{{ form.text.label }}</label>
               <span class="field-count" data-counter-for="{{ form.text.id_for_label }}" aria-hidden="true"></span>
             </div>
             {{ form.text }}
@@ -75,39 +75,39 @@
           </div>
 
           <div class="editor-actions">
-            <button class="btn btn--ink" type="submit">
+            <button class="btn btn--blue" type="submit">
               <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
-              {% if mode == 'create' %}Publish post{% else %}Save changes{% endif %}
+              {% if mode == 'create' %}发布文章{% else %}保存修改{% endif %}
             </button>
-            <a class="btn btn--ghost" href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:home' %}{% endif %}">Cancel</a>
+            <a class="btn btn--ghost" href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:home' %}{% endif %}">取消</a>
             <span class="editor-actions-note">
-              {% if mode == 'create' %}Public immediately · owner set to you{% else %}Updates the same post · nothing is duplicated{% endif %}
+              {% if mode == 'create' %}保存后立即公开 · 作者是你{% else %}更新同一篇文章 · 不会产生副本{% endif %}
             </span>
           </div>
         </form>
       </div>
 
-      <aside class="editor-aside" aria-label="Writing tips">
+      <aside class="editor-aside" aria-label="写作提示">
         <div class="aside-card editor-tip">
-          <h2 class="aside-title">Before you publish</h2>
+          <h2 class="aside-title">BEFORE YOU PUBLISH</h2>
           <ol class="tip-list">
             <li>
-              <span class="tip-num" aria-hidden="true">01</span>
-              <div><strong>Lead with the point.</strong><p>The first sentence is the one people finish.</p></div>
+              <span class="tip-num">01</span>
+              <div><strong>开头就给重点。</strong><p>第一句话，是读者最可能读完的一句话。</p></div>
             </li>
             <li>
-              <span class="tip-num" aria-hidden="true">02</span>
-              <div><strong>Keep paragraphs short.</strong><p>Leave a blank line between them — the page handles the rhythm.</p></div>
+              <span class="tip-num">02</span>
+              <div><strong>段落短一点。</strong><p>段落之间空一行，读起来会轻松很多。</p></div>
             </li>
             <li>
-              <span class="tip-num" aria-hidden="true">03</span>
-              <div><strong>Read it once aloud.</strong><p>If you stumble, a reader will too. Then save.</p></div>
+              <span class="tip-num">03</span>
+              <div><strong>出声读一遍。</strong><p>如果自己读着会卡，读者大概也会。然后再保存。</p></div>
             </li>
           </ol>
         </div>
         <div class="aside-card aside-quiet">
           <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-          <p>Published posts are public. Only the signed-in owner can edit or delete them — another account is refused before the form is processed.</p>
+          <p>文章发布后对所有人公开。只有登录的作者本人可以编辑或删除；其他账号会在表单被处理之前就被拒绝。</p>
         </div>
       </aside>
     </div>

@@ -50,7 +50,7 @@ def post_create(request):
             post = form.save(commit=False)
             post.owner = request.user
             post.save()
-            messages.success(request, "Published. Your post is now live for everyone to read.")
+            messages.success(request, "发布成功！文章已出现在首页，所有访客都能阅读。")
             return redirect(post)
     else:
         form = BlogPostForm()
@@ -60,6 +60,7 @@ def post_create(request):
 def _refuse_change(request, post, action):
     """Render a 403 page; called before any form is bound or saved."""
     attempted_title = request.POST.get("title", "").strip() if request.method == "POST" else ""
+    action_zh = {"edit": "编辑", "delete": "删除"}.get(action, "修改")
     return render(
         request,
         "blogs/403.html",
@@ -68,6 +69,7 @@ def _refuse_change(request, post, action):
             "post_owner": post.owner_name,
             "attempted_title": attempted_title,
             "action": action,
+            "action_zh": action_zh,
         },
         status=403,
     )
@@ -87,7 +89,7 @@ def post_edit(request, pk):
         form = BlogPostForm(request.POST, instance=post)
         if form.is_valid():
             updated = form.save()
-            messages.success(request, "Changes saved. This is the updated post.")
+            messages.success(request, "修改已保存。访客看到的已经是更新后的版本。")
             return redirect(updated)
     else:
         form = BlogPostForm(instance=post)
@@ -105,7 +107,7 @@ def post_delete(request, pk):
     if request.method == "POST":
         title = post.title
         post.delete()
-        messages.success(request, f"“{title}” was deleted.")
+        messages.success(request, f"《{title}》已删除。")
         return redirect("blogs:home")
     return render(request, "blogs/post_confirm_delete.html", {"post": post})
 
@@ -115,7 +117,13 @@ def permission_denied(request, exception=None):
     return render(
         request,
         "blogs/403.html",
-        {"post": None, "post_owner": None, "attempted_title": "", "action": "access"},
+        {
+            "post": None,
+            "post_owner": None,
+            "attempted_title": "",
+            "action": "access",
+            "action_zh": "修改",
+        },
         status=403,
     )
 

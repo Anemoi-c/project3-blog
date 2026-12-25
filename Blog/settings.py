@@ -93,7 +93,7 @@ LOGIN_REDIRECT_URL = "blogs:home"
 LOGOUT_REDIRECT_URL = "blogs:home"
 
 # --- Internationalisation -----------------------------------------------------
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "zh-hans"
 TIME_ZONE = "Asia/Shanghai"
 USE_I18N = True
 USE_TZ = True

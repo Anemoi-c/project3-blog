@@ -1,6 +1,6 @@
 {% extends "blogs/base.html" %}
 
-{% block title %}Delete “{{ post.title }}” · Mina Lin{% endblock %}
+{% block title %}删除《{{ post.title }}》 · 陈钰淇{% endblock %}
 {% block body_class %}page-error{% endblock %}
 
 {% block content %}
@@ -10,16 +10,16 @@
       <span class="confirm-icon" aria-hidden="true">
         <svg class="icon"><use href="#i-trash"></use></svg>
       </span>
-      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Delete post</p>
-      <h1 class="error-title">Remove “{{ post.title }}”?</h1>
-      <p class="error-lead">This deletes the post for every reader and cannot be undone. The account <strong>@{{ user.username }}</strong> is the owner, so this action is allowed.</p>
+      <p class="section-kicker">DELETE POST / 删除文章</p>
+      <h1 class="error-title">确定删除《{{ post.title }}》？</h1>
+      <p class="error-lead">删除后所有读者都将看不到这篇文章，操作无法撤销。当前账号 <strong>{{ user.username }}</strong> 是文章作者，因此可以执行删除。</p>
       <form class="confirm-actions" method="post" action="{% url 'blogs:post_delete' post.pk %}">
         {% csrf_token %}
         <button class="btn btn--danger-solid" type="submit">
           <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
-          Yes, delete this post
+          确认删除
         </button>
-        <a class="btn btn--ghost" href="{{ post.get_absolute_url }}">Keep it</a>
+        <a class="btn btn--ghost" href="{{ post.get_absolute_url }}">保留文章</a>
       </form>
     </div>
   </div>
