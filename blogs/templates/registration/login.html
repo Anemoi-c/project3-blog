@@ -1,0 +1,86 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Sign in · Mina Lin{% endblock %}
+{% block meta_description %}Sign in to write, edit or delete your own notes in Mina Lin's notebook.{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-aside">
+        <span class="auth-mark" aria-hidden="true">m</span>
+        <p class="eyebrow eyebrow--light"><span class="eyebrow-line" aria-hidden="true"></span>Welcome back</p>
+        <h2 class="auth-aside-title">Pick up where you left off.</h2>
+        <p class="auth-aside-text">Reading never needs an account. Signing in is only for writing new notes and looking after the ones you already published.</p>
+        <ul class="auth-points">
+          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>New posts are owned by you</li>
+          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>Edit only what you wrote</li>
+          <li><span class="auth-point-icon" aria-hidden="true"><svg class="icon icon--xs"><use href="#i-check"></use></svg></span>Readers stay signed out</li>
+        </ul>
+        <svg class="auth-leaf" viewBox="0 0 220 180" aria-hidden="true">
+          <path d="M18 166C62 118 112 84 196 70" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M72 124C44 116 34 96 38 70C64 80 78 100 72 124Z" fill="currentColor" opacity=".55"/>
+          <path d="M108 100C98 72 108 48 132 32C140 60 132 84 108 100Z" fill="currentColor" opacity=".42"/>
+          <path d="M142 88C148 62 168 44 194 40C188 66 170 82 142 88Z" fill="currentColor" opacity=".6"/>
+          <path d="M88 112C98 126 116 132 136 128C124 112 108 106 88 112Z" fill="currentColor" opacity=".35"/>
+        </svg>
+      </div>
+
+      <div class="auth-main">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Author sign in</p>
+        <h1 class="auth-title">Sign in to your notebook</h1>
+
+        {% if next %}
+          <div class="auth-notice" role="status">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+            <p>
+              Please sign in to continue.
+              {% if 'new' in next %}
+                The editor is only available to signed-in authors.
+              {% else %}
+                This action is reserved for the post's author.
+              {% endif %}
+            </p>
+          </div>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+          <div class="form-alert" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        <form class="auth-form" method="post" action="{% url 'login' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next }}">
+
+          <div class="field{% if form.username.errors %} has-error{% endif %}">
+            <label class="field-label" for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+            {% for error in form.username.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+
+          <div class="field{% if form.password.errors %} has-error{% endif %}">
+            <label class="field-label" for="{{ form.password.id_for_label }}">Password</label>
+            {{ form.password }}
+            {% for error in form.password.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+
+          <button class="btn btn--ink btn--full" type="submit">
+            Sign in
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </form>
+
+        <p class="auth-hint">Accounts are created by the site owner in Django admin; visitors cannot register. Demo usernames and passwords are listed in the project README.</p>
+
+        <a class="link-arrow" href="{% url 'blogs:home' %}">
+          <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          Back to the public notebook
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

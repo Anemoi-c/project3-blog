@@ -1,0 +1,27 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Delete “{{ post.title }}” · Mina Lin{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="container">
+    <div class="confirm-card">
+      <span class="confirm-icon" aria-hidden="true">
+        <svg class="icon"><use href="#i-trash"></use></svg>
+      </span>
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Delete post</p>
+      <h1 class="error-title">Remove “{{ post.title }}”?</h1>
+      <p class="error-lead">This deletes the post for every reader and cannot be undone. The account <strong>@{{ user.username }}</strong> is the owner, so this action is allowed.</p>
+      <form class="confirm-actions" method="post" action="{% url 'blogs:post_delete' post.pk %}">
+        {% csrf_token %}
+        <button class="btn btn--danger-solid" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+          Yes, delete this post
+        </button>
+        <a class="btn btn--ghost" href="{{ post.get_absolute_url }}">Keep it</a>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

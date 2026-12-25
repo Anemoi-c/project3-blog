@@ -1,0 +1,103 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ post.title }} · Mina Lin{% endblock %}
+{% block meta_description %}{{ post.excerpt }}{% endblock %}
+{% block body_class %}page-post{% endblock %}
+
+{% block content %}
+<article class="post-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'blogs:home' %}#posts">
+        <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+        All notes
+      </a>
+    </nav>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <header class="post-header">
+          <div class="post-meta">
+            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d M Y" }}</time>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span class="tag-pill tag-pill--{{ post.cover_variant }}">{{ post.tag }}</span>
+            <span class="meta-read">{{ post.reading_minutes }} min read</span>
+          </div>
+          <h1 class="post-title">{{ post.title }}</h1>
+          <p class="post-byline">
+            Written by <strong>{{ post.owner_name }}</strong>
+            <span class="byline-dot" aria-hidden="true"></span>
+            Published {{ post.date_added|date:"F j, Y" }}
+          </p>
+        </header>
+
+        <div class="post-hero-cover">
+          {% include "blogs/_cover.html" with variant=post.cover_variant %}
+        </div>
+
+        <div class="post-body">
+          {% for paragraph in post.paragraphs %}
+            <p{% if forloop.first %} class="post-lead"{% endif %}>{{ paragraph|linebreaksbr }}</p>
+          {% endfor %}
+        </div>
+
+        <footer class="post-end">
+          <div class="post-sign">
+            <span class="avatar" aria-hidden="true">{{ post.initials }}</span>
+            <div class="post-sign-copy">
+              <strong>{{ post.owner_name }}</strong>
+              <span>Wrote this on {{ post.date_added|date:"F j, Y" }}</span>
+            </div>
+          </div>
+          {% if can_edit %}
+          <div class="post-owner-actions">
+            <a class="btn btn--ink btn--sm" href="{% url 'blogs:post_edit' post.pk %}">
+              <svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg>
+              Edit this post
+            </a>
+            <a class="btn btn--ghost btn--sm btn--danger" href="{% url 'blogs:post_delete' post.pk %}">
+              <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+              Delete
+            </a>
+          </div>
+          {% endif %}
+        </footer>
+      </div>
+
+      <aside class="post-aside" aria-label="About this post">
+        <div class="aside-card aside-author">
+          <span class="avatar avatar--lg" aria-hidden="true">{{ post.initials }}</span>
+          <h2 class="aside-name">{{ post.owner_name }}</h2>
+          <p class="aside-bio">Student, note-taker and occasional Python wrangler in Shenzhen.</p>
+          <a class="link-arrow" href="{% url 'blogs:home' %}#about">About the author
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        {% if more_posts %}
+        <div class="aside-card">
+          <h2 class="aside-title">More notes</h2>
+          <ul class="more-list">
+            {% for item in more_posts %}
+            <li>
+              <a href="{{ item.get_absolute_url }}">
+                <span class="more-date">{{ item.date_added|date:"d M Y" }}</span>
+                <span class="more-title">{{ item.title }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        {% if not user.is_authenticated %}
+        <div class="aside-card aside-quiet">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+          <p>This post is public. Only its author can edit it — <a href="{% url 'login' %}?next={% url 'blogs:post_edit' post.pk %}">sign in</a> if that's you.</p>
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mina Lin · A student's notebook{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Field notes by Mina Lin on Python, small web apps and campus life in Shenzhen. Every post is free to read — no account needed.{% endblock %}">
+  <meta name="theme-color" content="#F7F3EA">
+  <link rel="icon" type="image/svg+xml" href="{% static 'blogs/img/favicon.svg' %}">
+  <link rel="preload" href="{% static 'blogs/fonts/Fraunces-normal-400_700.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'blogs/fonts/Inter-normal-400.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'blogs/fonts/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'blogs/css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Icon sprite: one request-free set of inline symbols -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5.5-13 14-13 0 8.5-5 14-13 14"/><path d="M5 19c3-5 6.5-8 11-10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.6 7 9.5 4.1-1.9 7-5.1 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'blogs:home' %}" aria-label="Mina Lin — home">
+        <span class="brand-mark" aria-hidden="true">m</span>
+        <span class="brand-copy">
+          <span class="brand-name">MINA LIN</span>
+          <span class="brand-tag">A student's notebook</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link{% if request.resolver_match.url_name == 'home' and not request.GET.about %} is-active{% endif %}" href="{% url 'blogs:home' %}">Home</a>
+        <a class="nav-link" href="{% url 'blogs:home' %}#about">About</a>
+        {% if user.is_authenticated %}
+          <a class="btn btn--ink btn--sm nav-write" href="{% url 'blogs:post_create' %}">
+            <svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg>
+            <span>Write a post</span>
+          </a>
+          <span class="nav-user" title="Signed in as {{ user.username }}">
+            <span class="avatar avatar--sm" aria-hidden="true">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+            <span class="nav-user-name">{% firstof user.get_full_name user.username %}</span>
+          </span>
+          <form class="logout-form" action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button class="nav-signout" type="submit">Sign out</button>
+          </form>
+        {% else %}
+          <a class="nav-link nav-link--signin" href="{% url 'login' %}">
+            <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+            <span>Sign in</span>
+          </a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="flash-wrap" aria-live="polite">
+      <div class="container">
+        {% for message in messages %}
+          <div class="flash flash--{{ message.tags|default:'info' }}" role="status">
+            <span class="flash-mark" aria-hidden="true">
+              <svg class="icon"><use href="#i-check"></use></svg>
+            </span>
+            <p class="flash-text">{{ message }}</p>
+            <button class="flash-close" type="button" aria-label="Dismiss message" data-dismiss-flash>
+              <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="{% url 'blogs:home' %}" aria-label="Mina Lin — home">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-copy">
+            <span class="brand-name">MINA LIN</span>
+            <span class="brand-tag">A student's notebook</span>
+          </span>
+        </a>
+        <p class="footer-blurb">Small notes on code, campus and learning to explain things clearly. Written in Shenzhen, open to everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="{% url 'blogs:home' %}">Home</a></li>
+          <li><a href="{% url 'blogs:home' %}#posts">All posts</a></li>
+          <li><a href="{% url 'blogs:home' %}#about">About Mina</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'blogs:post_create' %}">Write a post</a></li>
+          {% else %}
+            <li><a href="{% url 'login' %}">Sign in</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">This project</h2>
+        <ul class="footer-links">
+          <li><a href="https://github.com/Anemoi-c/project3-blog" target="_blank" rel="noopener noreferrer">Source on GitHub <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><span class="footer-muted">Built with Django 5.2</span></li>
+          <li><span class="footer-muted">No tracking. No ads.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Mina Lin · A student's notebook</span>
+      <span class="footer-bottom-note">Made slowly, in small batches.</span>
+    </div>
+  </footer>
+
+  {% block extra_body %}{% endblock %}
+  <script src="{% static 'blogs/js/site.js' %}" defer></script>
+</body>
+</html>

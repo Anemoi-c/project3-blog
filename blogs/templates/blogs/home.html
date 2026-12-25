@@ -1,0 +1,190 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block title %}Mina Lin · A student's notebook{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<!-- ============================== HERO ============================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>A student's notebook · Shenzhen</p>
+      <h1 class="hero-title" id="hero-title">Hi, I'm <em>Mina&nbsp;Lin.</em></h1>
+      <p class="hero-lead">I write about what I'm learning — <strong>Python</strong>, small <strong>Django</strong> apps, and the quiet details of <strong>campus life</strong>. Everything here is free to read, no account needed.</p>
+      <div class="hero-actions">
+        <a class="btn btn--ink" href="#posts">
+          Read the latest
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a class="btn btn--ghost" href="#about">Meet the author</a>
+      </div>
+      <ul class="hero-facts" aria-label="Notebook facts">
+        <li><strong>{{ post_count }}</strong> {% if post_count == 1 %}post{% else %}posts{% endif %}</li>
+        <li aria-hidden="true"><span class="fact-dot"></span></li>
+        <li>Updated {% now "M Y" %}</li>
+        <li aria-hidden="true"><span class="fact-dot"></span></li>
+        <li>Open to everyone</li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-arch">
+        {% include "blogs/_hero_art.html" %}
+      </div>
+      <div class="hero-stamp">
+        <span class="hero-stamp-top">FIELD NOTES</span>
+        <strong>2026</strong>
+        <span class="hero-stamp-bottom">SHENZHEN</span>
+      </div>
+      <div class="hero-note">
+        <span class="hero-note-pin"></span>
+        <p>“Write it down before it starts to feel ordinary.”</p>
+        <span class="hero-note-by">— my desk, most evenings</span>
+      </div>
+      <p class="hero-caption">A desk in Shenzhen · drawn for this notebook</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== POSTS ============================== -->
+<section class="posts-section" id="posts" aria-labelledby="posts-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>The notebook</p>
+        <h2 class="section-title" id="posts-title">Latest notes</h2>
+      </div>
+      <p class="section-meta">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        {{ post_count }} {% if post_count == 1 %}post{% else %}posts{% endif %} · newest first · all public
+      </p>
+    </div>
+
+    {% if posts %}
+      <!-- Featured: the newest post -->
+      {% with post=featured %}
+      <article class="featured-card">
+        <a class="featured-cover" href="{{ post.get_absolute_url }}" aria-label="Read {{ post.title }}">
+          {% include "blogs/_cover.html" with variant=post.cover_variant %}
+        </a>
+        <div class="featured-body">
+          <div class="post-meta">
+            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d M Y" }}</time>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span class="tag-pill tag-pill--{{ post.cover_variant }}">{{ post.tag }}</span>
+            <span class="latest-flag">Latest</span>
+          </div>
+          <h3 class="featured-title">
+            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+          </h3>
+          <p class="featured-excerpt">{{ post.excerpt }}</p>
+          <div class="post-foot">
+            <a class="read-link" href="{{ post.get_absolute_url }}">
+              Read the full post
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <span class="read-time">
+              <svg class="icon icon--xs" aria-hidden="true"><use href="#i-clock"></use></svg>
+              {{ post.reading_minutes }} min read
+            </span>
+          </div>
+        </div>
+      </article>
+      {% endwith %}
+
+      <!-- Remaining posts, newest first -->
+      {% if rest %}
+      <div class="posts-grid">
+        {% for post in rest %}
+        <article class="post-card">
+          <a class="post-card-cover" href="{{ post.get_absolute_url }}" aria-label="Read {{ post.title }}">
+            {% include "blogs/_cover.html" with variant=post.cover_variant %}
+          </a>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"d M Y" }}</time>
+              <span class="tag-pill tag-pill--{{ post.cover_variant }}">{{ post.tag }}</span>
+            </div>
+            <h3 class="post-card-title">
+              <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+            </h3>
+            <p class="post-card-excerpt">{{ post.excerpt }}</p>
+            <div class="post-foot">
+              <a class="read-link" href="{{ post.get_absolute_url }}">
+                Read the full post
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+              <span class="read-time">{{ post.reading_minutes }} min read</span>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+
+        {% if not rest|length|divisibleby:"2" %}
+        <!-- Fills the odd slot with a note about this notebook -->
+        <a class="note-card" href="#about">
+          <span class="note-card-label">A note on this notebook</span>
+          <span class="note-card-mark" aria-hidden="true">m</span>
+          <h3 class="note-card-title">No login wall. No algorithm.</h3>
+          <p class="note-card-text">Just posts in the order I wrote them, open to anyone who drops by. Start anywhere — the newest is on top.</p>
+          <span class="read-link">More about Mina <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </a>
+        {% endif %}
+      </div>
+      {% endif %}
+    {% else %}
+      <div class="empty-state">
+        <span class="empty-mark" aria-hidden="true">m</span>
+        <h3>The first page is still blank.</h3>
+        <p>Posts added in the admin or through “Write a post” will appear here, newest first.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section class="about-section" id="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="about-plate-wrap">
+      <div class="about-plate">
+        <div class="about-plate-inner">
+          <span class="about-plate-kicker">EX LIBRIS</span>
+          <span class="about-plate-mark" aria-hidden="true">m</span>
+          <span class="about-plate-name">Mina Lin</span>
+          <span class="about-plate-rule" aria-hidden="true"></span>
+          <span class="about-plate-sub">a student's notebook</span>
+          <svg class="about-plate-leaf" viewBox="0 0 60 30" aria-hidden="true">
+            <path d="M4 26C14 10 30 4 56 4c-2 14-12 22-28 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M4 26C14 18 24 12 38 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <span class="about-sticker" aria-hidden="true">hello!</span>
+    </div>
+
+    <div class="about-copy">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About the author</p>
+      <h2 class="section-title" id="about-title">A pen, a laptop, and a little curiosity.</h2>
+      <p>I'm <strong>Mina Lin</strong>, a student in Shenzhen. I keep this notebook to practise explaining things clearly — the scatter plot that finally made sense, the Django form that kept forgetting its owner, and the walk home that deserved a paragraph.</p>
+      <p>Most posts begin as a scribble in the margins and end here as a short, honest note. Nothing is hidden behind a sign-in, and nothing is sorted by an algorithm. If one of these notes saves you a minute, it has done its job.</p>
+      <ul class="topic-chips" aria-label="Things I write about">
+        <li>Python</li>
+        <li>Django</li>
+        <li>Data stories</li>
+        <li>Campus life</li>
+      </ul>
+      <div class="about-actions">
+        <a class="btn btn--ink btn--sm" href="#posts">Back to the notes</a>
+        {% if user.is_authenticated %}
+          <span class="about-signedin">Signed in as <strong>{% firstof user.get_full_name user.username %}</strong> — ready to write.</span>
+        {% else %}
+          <a class="link-arrow" href="{% url 'login' %}">Are you Mina? Sign in to write
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

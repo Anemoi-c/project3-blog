@@ -1,0 +1,2 @@
+# Project 3 runtime dependencies (local development and marking)
+Django==5.2.20

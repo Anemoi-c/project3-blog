@@ -1,0 +1,79 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Change refused · Mina Lin{% endblock %}
+{% block meta_description %}This action is reserved for the author of the post.{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="container">
+    <div class="error-card">
+      <div class="error-top">
+        <span class="error-code" aria-hidden="true">403</span>
+        <span class="error-badge">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+          Change refused
+        </span>
+      </div>
+
+      {% if post %}
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Permission check · owner only</p>
+        <h1 class="error-title">This post belongs to {{ post_owner }}.</h1>
+        <p class="error-lead">
+          You're signed in as <strong>{% firstof user.get_full_name user.username %}</strong> (<span class="mono">@{{ user.username }}</span>).
+          Only the author, <strong>{{ post_owner }}</strong>, can {{ action }} <em>“{{ post.title }}”</em>.
+          <strong>No changes were made.</strong>
+        </p>
+
+        <div class="perm-compare" aria-label="Signed-in account compared with post owner">
+          <div class="perm-box perm-box--you">
+            <span class="perm-label">Signed in as</span>
+            <strong class="perm-name">{% firstof user.get_full_name user.username %}</strong>
+            <span class="perm-handle">@{{ user.username }}</span>
+            <span class="perm-badge perm-badge--no">
+              <svg class="icon icon--xs" aria-hidden="true"><use href="#i-close"></use></svg>
+              Not the owner
+            </span>
+          </div>
+          <div class="perm-vs" aria-hidden="true">≠</div>
+          <div class="perm-box perm-box--owner">
+            <span class="perm-label">Post owner</span>
+            <strong class="perm-name">{{ post_owner }}</strong>
+            <span class="perm-handle">@{{ post.owner.username }}</span>
+            <span class="perm-badge perm-badge--yes">
+              <svg class="icon icon--xs" aria-hidden="true"><use href="#i-check"></use></svg>
+              Can {{ action }}
+            </span>
+          </div>
+        </div>
+
+        {% if attempted_title %}
+          <p class="attempt-note">
+            <svg class="icon icon--xs" aria-hidden="true"><use href="#i-shield"></use></svg>
+            Submitted title “{{ attempted_title }}” was rejected before the form was processed.
+          </p>
+        {% endif %}
+
+        <div class="error-actions">
+          <a class="btn btn--ink" href="{{ post.get_absolute_url }}">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            Back to the unchanged post
+          </a>
+          <a class="btn btn--ghost" href="{% url 'blogs:home' %}">Go to homepage</a>
+        </div>
+        <p class="error-foot">If this is your post, sign out and sign back in with the account that wrote it.</p>
+      {% else %}
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Permission check</p>
+        <h1 class="error-title">This action isn't allowed.</h1>
+        <p class="error-lead">Your account doesn't have permission to do that. <strong>Nothing was changed.</strong></p>
+        <div class="error-actions">
+          <a class="btn btn--ink" href="{% url 'blogs:home' %}">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            Back to the homepage
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

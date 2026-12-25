@@ -1,0 +1,23 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Page not found · Mina Lin{% endblock %}
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="container">
+    <div class="error-card error-card--center">
+      <span class="error-code" aria-hidden="true">404</span>
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Blank page</p>
+      <h1 class="error-title">This note isn't in the notebook.</h1>
+      <p class="error-lead">The link may be mistyped, or the post may have been removed by its author.</p>
+      <div class="error-actions error-actions--center">
+        <a class="btn btn--ink" href="{% url 'blogs:home' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          Back to the homepage
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
